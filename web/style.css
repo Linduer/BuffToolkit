@@ -153,3 +153,9 @@ details.ref summary:hover { text-decoration: underline; }
 }
 .toast.ok { background: #15803d; } .toast.err { background: #b91c1c; } .toast.info { background: #1e40af; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
+.names-table {width:100%;border-collapse:collapse;font-size:14px}
+.names-table th,.names-table td {padding:10px;text-align:left;border-bottom:1px solid #899cad40;white-space:nowrap}
+.names-table th {position:sticky;top:0;background:#183555;color:white}
+.names-table tr:hover {background:#249e9a14}
+.copy-name {border:0;background:transparent;color:inherit;cursor:pointer;padding:0;font:inherit}
+.copy-name:hover,.copy-name:focus {text-decoration:underline;color:#139e97}

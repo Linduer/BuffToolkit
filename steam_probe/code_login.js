@@ -42,7 +42,12 @@ if (!accountName || !password) {
 // 清掉可能残留的旧验证码
 try { fs.unlinkSync(CODE_PATH); } catch (_) {}
 
-const user = new SteamUser();
+// ★ 2026-11-09：显式走 TCP 连 CM（Auto 会先试 WebSocket 的 27018，该端口可能被丢包
+// 导致静默挂满超时）。详见 probe.js 同处注释；设 STEAM_PROTO=2 可回退 WebSocket。
+const PROTO = String(process.env.STEAM_PROTO || '') === '2'
+  ? SteamUser.EConnectionProtocol.WebSocket
+  : SteamUser.EConnectionProtocol.TCP;
+const user = new SteamUser({ protocol: PROTO });
 let token = null;
 let finished = false;
 

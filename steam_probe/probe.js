@@ -114,7 +114,15 @@ printEnv();
 console.log('');
 const cfg = loadConfig();
 
-const user = new SteamUser();
+// ★ 2026-11-09：显式走 TCP 连 CM。
+// steam-user 5.3.0 的 protocol 默认 Auto，实测它先拿 serverlist_websockets
+// （cmpX-steamserver.net:27018）去连 —— 那个端口在部分网络被整体丢包，
+// 连接一直挂着不报错，直接把脚本的 120s 超时耗光，看起来像「连不上 GC」。
+// TCP 走 27017 实测 7 秒登录成功。要临时回退 WebSocket：设 STEAM_PROTO=2。
+const PROTO = String(process.env.STEAM_PROTO || '') === '2'
+  ? SteamUser.EConnectionProtocol.WebSocket
+  : SteamUser.EConnectionProtocol.TCP;
+const user = new SteamUser({ protocol: PROTO });
 const csgo = new GlobalOffensive(user);
 
 let done = false;
