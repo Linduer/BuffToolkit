@@ -156,6 +156,7 @@ export async function loadAccounts() {
 const NAV = [
   ["/", "首页"],
   ["/calc", "炼金期望计算"],
+  ["/fiveone", "五合一"],
   ["/price", "材料邮件提醒"],
   ["/stock", "库存记录"],
   ["/names", "武器标准名"], ["/analysis", "分析与优化"],
@@ -167,6 +168,7 @@ const NAV = [
 const ROUTES = {
   "/":            () => import("./pages/home.js"),
   "/calc":        () => import("./pages/calc.js"),
+  "/fiveone":     () => import("./pages/fiveone.js"),
   "/price":       () => import("./pages/price.js"),
   "/stock":       () => import("./pages/stock.js"),
   "/names": () => import("./pages/names.js"), "/analysis": () => import("./pages/analysis.js"),

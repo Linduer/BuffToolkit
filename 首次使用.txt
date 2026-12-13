@@ -1,4 +1,4 @@
-﻿BuffToolkit v2.3.0    |    Windows 64 位
+BuffToolkit v2.4.0    |    Windows 64 位
 
 首次使用
 完整解压到可写目录。双击 BuffToolkit.exe，保持控制台开启。浏览器未自动打开时，请访问控制台显示的本机地址，默认 http://127.0.0.1:8377/ 。

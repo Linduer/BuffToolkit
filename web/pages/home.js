@@ -3,6 +3,7 @@ import { h, card, statBox, refreshStatus, api, toast } from "../app.js";
 
 const ENTRIES = [
   ["/calc", "炼金期望计算", "实时拉价按利润率筛配方，可写台账"],
+  ["/fiveone", "五合一", "5 件隐秘材料测算刀具/手套金色合同"],
   ["/price", "材料邮件提醒", "扫材料到价按号发邮件"],
   ["/stock", "库存记录", "同步库存 / 查询 / 缺料 / 账本 / 导出"],
   ["/tools", "开炉工具", "配料寻优 + 主材料调价"],
